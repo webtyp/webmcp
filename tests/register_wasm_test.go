@@ -68,8 +68,15 @@ func TestScreenShown_RegistersInModelContextAndWithdraws(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if reply.String() != `[{"name":"Pediatría"}]` {
-		t.Fatalf("unexpected reply %s", reply.String())
+	if text := reply.Get("content").Index(0).Get("text").String(); text != `[{"name":"Pediatría"}]` || reply.Get("isError").Bool() {
+		t.Fatalf("unexpected result %s", js.Global().Get("JSON").Call("stringify", reply).String())
+	}
+	refused, err := await.Promise(del.Call("execute", js.Global().Get("JSON").Call("parse", `{}`)))
+	if err != nil {
+		t.Fatal("a refusal must resolve, so the agent reads why: ", err)
+	}
+	if !refused.Get("isError").Bool() || refused.Get("content").Index(0).Get("text").String() == "" {
+		t.Fatalf("a delete that names no record must answer why, as isError; got %s", js.Global().Get("JSON").Call("stringify", refused).String())
 	}
 
 	tools.ScreenShown(screenOf(&service))

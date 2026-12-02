@@ -5,7 +5,8 @@ While a screen is open, offers an AI agent the tools of the entities that screen
 (`appkit.App.OpenToAgents`): it registers them in the browser's [WebMCP](https://webmachinelearning.github.io/webmcp/)
 (`document.modelContext`) and withdraws them when the person leaves. A browser agent finds them there; an agent inside
 the page reads them with `Available` (`[]llm.ToolDef`, what `agent.ToolSource` asks for) and runs them with `Run`. Every call goes through the session's caller, so it
-carries the person's own permissions. Browser only.
+carries the person's own permissions. A tool answers in MCP's result shape, `{content: [{type: "text", text}], isError}`: a
+refusal («which one?», «no permission») resolves with `isError: true` and its reason, so the agent reads why. Browser only.
 
 ```go
 // web/browser/main.go

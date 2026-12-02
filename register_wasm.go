@@ -84,8 +84,9 @@ func toolObject(tool agenttools.Tool, exec js.Func) js.Value {
 	return o
 }
 
-// executeFunc is the tool's execute: it answers a promise that the tool's reply resolves, so the browser's event
-// loop never waits on Go.
+// executeFunc is the tool's execute: it answers a promise that the tool's result resolves, so the browser's event
+// loop never waits on Go. A refusal («which one?», «no permission») resolves too, as a result marked isError: a
+// rejected promise reaches the agent as a bare OperationError and the agent would never read why.
 func (t *Tools) executeFunc(tool agenttools.Tool) js.Func {
 	return js.FuncOf(func(_ js.Value, args []js.Value) any {
 		input := "{}"
@@ -94,19 +95,31 @@ func (t *Tools) executeFunc(tool agenttools.Tool) js.Func {
 		}
 		var start js.Func
 		start = js.FuncOf(func(_ js.Value, settle []js.Value) any {
-			resolve, reject := settle[0], settle[1]
+			resolve := settle[0]
 			start.Release()
-			go tool.Run(input, t.caller, func(reply string, err error) {
-				if err != nil {
-					reject.Invoke(js.Global().Get("Error").New(err.Error()))
-					return
-				}
-				resolve.Invoke(reply)
-			})
+			go tool.Run(input, t.caller, func(reply string, err error) { resolve.Invoke(toolResult(reply, err)) })
 			return nil
 		})
 		return js.Global().Get("Promise").New(start)
 	})
+}
+
+// toolResult is the result an agent reads, in MCP's shape (CallToolResult), which WebMCP agents also expect:
+// {content: [{type: "text", text}], isError}.
+func toolResult(reply string, err error) js.Value {
+	text := reply
+	if err != nil {
+		text = err.Error()
+	}
+	part := js.Global().Get("Object").New()
+	part.Set("type", "text")
+	part.Set("text", text)
+	content := js.Global().Get("Array").New()
+	content.Call("push", part)
+	result := js.Global().Get("Object").New()
+	result.Set("content", content)
+	result.Set("isError", err != nil)
+	return result
 }
 
 // modelContext is document.modelContext, loading the pinned polyfill (polyfillPath) first when the browser has none.
