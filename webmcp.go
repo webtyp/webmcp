@@ -5,6 +5,7 @@ import (
 	"webtyp.com/appkit"
 	"webtyp.com/context"
 	"webtyp.com/fmt"
+	"webtyp.com/llm"
 	"webtyp.com/model"
 	"webtyp.com/router"
 	"webtyp.com/view"
@@ -71,10 +72,13 @@ func (t *Tools) ScreenShown(s view.Screen) {
 	t.register(shown)
 }
 
-// Available is the tools of the screen the person has open, in the order the app opened them.
-func (t *Tools) Available() []agenttools.Tool {
-	out := make([]agenttools.Tool, len(t.shown))
-	copy(out, t.shown)
+// Available is the tools of the screen the person has open, in the order the app opened them: what an agent reads
+// (agent.ToolSource), never how they run — Run runs them.
+func (t *Tools) Available() []llm.ToolDef {
+	out := make([]llm.ToolDef, len(t.shown))
+	for i, tool := range t.shown {
+		out[i] = tool.ToolDef
+	}
 	return out
 }
 

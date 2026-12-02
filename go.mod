@@ -3,13 +3,14 @@ module webtyp.com/webmcp
 go 1.26.8
 
 require (
-	webtyp.com/agenttools v0.0.2
+	webtyp.com/agenttools v0.0.3
 	webtyp.com/appkit v0.2.69
 	webtyp.com/await v0.1.2
 	webtyp.com/context v0.0.25
 	webtyp.com/fmt v1.0.5
 	webtyp.com/js v0.1.9
 	webtyp.com/json v0.5.40
+	webtyp.com/llm v0.2.7
 	webtyp.com/model v0.2.28
 	webtyp.com/router v0.5.13
 	webtyp.com/view v0.6.101

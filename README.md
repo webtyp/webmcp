@@ -4,7 +4,7 @@
 While a screen is open, offers an AI agent the tools of the entities that screen shows and the app opened
 (`appkit.App.OpenToAgents`): it registers them in the browser's [WebMCP](https://webmachinelearning.github.io/webmcp/)
 (`document.modelContext`) and withdraws them when the person leaves. A browser agent finds them there; an agent inside
-the page reads them with `Available` and runs them with `Run`. Every call goes through the session's caller, so it
+the page reads them with `Available` (`[]llm.ToolDef`, what `agent.ToolSource` asks for) and runs them with `Run`. Every call goes through the session's caller, so it
 carries the person's own permissions. Browser only.
 
 ```go
