@@ -129,8 +129,7 @@ func modelContext() (js.Value, error) {
 		if !js.Global().Get("isSecureContext").Bool() {
 			return js.Value{}, fmt.Err(errNotSecure, errScreensWork)
 		}
-		load := js.Global().Get("Function").New("u", "return import(u)")
-		if _, err := await.Promise(load.Invoke(polyfillPath)); err != nil {
+		if err := loadPolyfill(); err != nil {
 			return js.Value{}, fmt.Err(errPolyfillLoad, err.Error(), errScreensWork)
 		}
 	}
@@ -139,6 +138,54 @@ func modelContext() (js.Value, error) {
 		return js.Value{}, fmt.Err(errNoModelContext, errScreensWork)
 	}
 	return context, nil
+}
+
+// trustedPolicyName is the Trusted Types policy webmcp creates to load its polyfill: the app's Content-Security-Policy
+// requires Trusted Types for scripts and forbids eval, so the polyfill arrives as a <script type="module"> whose URL
+// this policy vouches for, and the policy vouches for that one URL only.
+const trustedPolicyName = "webmcp"
+
+// polyfillLoaded is the promise of the polyfill's <script>: the page loads it once, whatever screens come after.
+var polyfillLoaded js.Value
+
+// loadPolyfill adds <script type="module" src="/webmcp-polyfill.js"> to the page and waits until it ran.
+func loadPolyfill() error {
+	if !polyfillLoaded.Truthy() {
+		doc := js.Global().Get("document")
+		script := doc.Call("createElement", "script")
+		script.Set("type", "module")
+		script.Set("src", trustedPolyfillURL())
+		var start js.Func
+		start = js.FuncOf(func(_ js.Value, settle []js.Value) any {
+			start.Release()
+			script.Set("onload", settle[0])
+			script.Set("onerror", js.FuncOf(func(js.Value, []js.Value) any {
+				settle[1].Invoke(js.Global().Get("Error").New(polyfillPath))
+				return nil
+			}))
+			return nil
+		})
+		polyfillLoaded = js.Global().Get("Promise").New(start)
+		doc.Get("head").Call("appendChild", script)
+	}
+	_, err := await.Promise(polyfillLoaded)
+	return err
+}
+
+// trustedPolyfillURL is polyfillPath as a TrustedScriptURL where the browser has Trusted Types, else plain text.
+func trustedPolyfillURL() any {
+	tt := js.Global().Get("trustedTypes")
+	if !tt.Truthy() || !tt.Get("createPolicy").Truthy() {
+		return polyfillPath
+	}
+	opts := js.Global().Get("Object").New()
+	opts.Set("createScriptURL", js.FuncOf(func(_ js.Value, args []js.Value) any {
+		if len(args) == 0 || args[0].String() != polyfillPath {
+			panic(js.Global().Get("TypeError").New(polyfillPath))
+		}
+		return polyfillPath
+	}))
+	return tt.Call("createPolicy", trustedPolicyName, opts).Call("createScriptURL", polyfillPath)
 }
 
 func warn(err error) {
