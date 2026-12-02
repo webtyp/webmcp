@@ -1,3 +1,37 @@
 module webtyp.com/webmcp
 
-go 1.27.4
+go 1.26.8
+
+require (
+	webtyp.com/agenttools v0.0.2
+	webtyp.com/appkit v0.2.69
+	webtyp.com/await v0.1.2
+	webtyp.com/context v0.0.25
+	webtyp.com/fmt v1.0.5
+	webtyp.com/js v0.1.9
+	webtyp.com/json v0.5.40
+	webtyp.com/model v0.2.28
+	webtyp.com/router v0.5.13
+	webtyp.com/view v0.6.101
+)
+
+require (
+	webtyp.com/auth v0.0.140 // indirect
+	webtyp.com/calendar v0.1.0 // indirect
+	webtyp.com/country v0.0.2 // indirect
+	webtyp.com/crud v0.0.22 // indirect
+	webtyp.com/ddl v0.0.59 // indirect
+	webtyp.com/definitioncheck v0.0.11 // indirect
+	webtyp.com/dom v0.13.34 // indirect
+	webtyp.com/escape v0.1.0 // indirect
+	webtyp.com/events v0.1.15 // indirect
+	webtyp.com/filetype v0.1.1 // indirect
+	webtyp.com/input v0.2.7 // indirect
+	webtyp.com/lang v0.1.23 // indirect
+	webtyp.com/msgtype v0.1.2 // indirect
+	webtyp.com/orm v0.12.45 // indirect
+	webtyp.com/securityevent v0.0.2 // indirect
+	webtyp.com/storage v0.2.8 // indirect
+	webtyp.com/time v0.6.7 // indirect
+	webtyp.com/user v0.3.14 // indirect
+)
