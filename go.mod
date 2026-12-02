@@ -28,7 +28,7 @@ require (
 	webtyp.com/events v0.1.15 // indirect
 	webtyp.com/filetype v0.1.1 // indirect
 	webtyp.com/input v0.2.7 // indirect
-	webtyp.com/lang v0.1.23 // indirect
+	webtyp.com/lang v0.1.24 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/orm v0.12.45 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
