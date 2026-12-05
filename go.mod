@@ -8,7 +8,7 @@ require (
 	webtyp.com/await v0.1.2
 	webtyp.com/context v0.0.25
 	webtyp.com/fmt v1.0.5
-	webtyp.com/js v0.1.9
+	webtyp.com/js v0.1.11
 	webtyp.com/json v0.5.40
 	webtyp.com/llm v0.2.7
 	webtyp.com/model v0.2.29
