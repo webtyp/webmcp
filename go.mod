@@ -13,7 +13,7 @@ require (
 	webtyp.com/llm v0.2.7
 	webtyp.com/model v0.2.29
 	webtyp.com/router v0.5.14
-	webtyp.com/view v0.6.101
+	webtyp.com/view v0.6.106
 )
 
 require (
