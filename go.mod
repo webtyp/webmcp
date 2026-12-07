@@ -17,7 +17,7 @@ require (
 )
 
 require (
-	webtyp.com/auth v0.0.181 // indirect
+	webtyp.com/auth v0.0.184 // indirect
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/country v0.0.2 // indirect
 	webtyp.com/crud v0.0.28 // indirect
