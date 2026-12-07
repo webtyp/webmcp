@@ -33,7 +33,7 @@ require (
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/orm v0.12.46 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
-	webtyp.com/storage v0.2.8 // indirect
+	webtyp.com/storage v0.2.9 // indirect
 	webtyp.com/time v0.6.8 // indirect
 	webtyp.com/user v0.3.14 // indirect
 )
