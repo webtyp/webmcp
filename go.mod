@@ -23,7 +23,7 @@ require (
 	webtyp.com/crud v0.0.28 // indirect
 	webtyp.com/ddl v0.0.62 // indirect
 	webtyp.com/definitioncheck v0.0.11 // indirect
-	webtyp.com/dom v0.13.35 // indirect
+	webtyp.com/dom v0.13.37 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.17 // indirect
 	webtyp.com/files v0.0.4 // indirect
