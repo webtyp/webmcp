@@ -12,7 +12,7 @@ require (
 	webtyp.com/json v0.5.40
 	webtyp.com/llm v0.2.7
 	webtyp.com/model v0.2.30
-	webtyp.com/router v0.5.16
+	webtyp.com/router v0.5.17
 	webtyp.com/view v0.6.107
 )
 
@@ -20,7 +20,7 @@ require (
 	webtyp.com/auth v0.0.140 // indirect
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/country v0.0.2 // indirect
-	webtyp.com/crud v0.0.27 // indirect
+	webtyp.com/crud v0.0.28 // indirect
 	webtyp.com/ddl v0.0.62 // indirect
 	webtyp.com/definitioncheck v0.0.11 // indirect
 	webtyp.com/dom v0.13.35 // indirect
