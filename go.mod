@@ -27,7 +27,7 @@ require (
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.17 // indirect
 	webtyp.com/files v0.0.4 // indirect
-	webtyp.com/filetype v0.1.4 // indirect
+	webtyp.com/filetype v0.1.5 // indirect
 	webtyp.com/input v0.2.9 // indirect
 	webtyp.com/lang v0.1.25 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
