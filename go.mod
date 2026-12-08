@@ -12,7 +12,7 @@ require (
 	webtyp.com/json v0.5.40
 	webtyp.com/llm v0.2.7
 	webtyp.com/model v0.2.32
-	webtyp.com/router v0.5.20
+	webtyp.com/router v0.5.22
 	webtyp.com/view v0.6.118
 )
 
