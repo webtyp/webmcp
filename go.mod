@@ -24,7 +24,7 @@ require (
 	webtyp.com/ddl v0.0.64 // indirect
 	webtyp.com/definitioncheck v0.0.16 // indirect
 	webtyp.com/document v0.0.3 // indirect
-	webtyp.com/dom v0.13.40 // indirect
+	webtyp.com/dom v0.13.41 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.17 // indirect
 	webtyp.com/files v0.0.4 // indirect
