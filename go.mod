@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/agenttools v0.0.5
-	webtyp.com/appkit v0.2.121
+	webtyp.com/appkit v0.2.122
 	webtyp.com/await v0.1.2
 	webtyp.com/context v0.0.25
 	webtyp.com/fmt v1.0.5
@@ -34,7 +34,7 @@ require (
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/orm v0.12.66 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
-	webtyp.com/storage v0.2.9 // indirect
+	webtyp.com/storage v0.2.12 // indirect
 	webtyp.com/time v0.6.8 // indirect
 	webtyp.com/unixid v0.3.6 // indirect
 	webtyp.com/user v0.3.14 // indirect
