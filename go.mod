@@ -20,7 +20,7 @@ require (
 	webtyp.com/auth v0.0.194 // indirect
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/country v0.0.2 // indirect
-	webtyp.com/crud v0.0.41 // indirect
+	webtyp.com/crud v0.0.42 // indirect
 	webtyp.com/ddl v0.0.64 // indirect
 	webtyp.com/definitioncheck v0.0.14 // indirect
 	webtyp.com/dom v0.13.39 // indirect
