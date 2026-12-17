@@ -9,6 +9,7 @@ import (
 
 	"webtyp.com/await"
 	"webtyp.com/webmcp"
+	"webtyp.com/webmcp/frontend"
 )
 
 // fakeModelContext is the browser's WebMCP at the edge: it keeps each registered tool and drops it when its signal aborts.
@@ -41,7 +42,7 @@ func waitForTools(t *testing.T, n int) js.Value {
 func TestScreenShown_RegistersInModelContextAndWithdraws(t *testing.T) {
 	js.Global().Call("eval", fakeModelContext)
 	caller := &fakeCaller{replies: `[{"id":"s1","name":"Pediatría"}]`}
-	tools, err := webmcp.New(caller, app())
+	tools, err := webmcp.New(caller, app(), &frontend.ModelContext{})
 	if err != nil {
 		t.Fatal(err)
 	}

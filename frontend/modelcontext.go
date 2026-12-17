@@ -1,6 +1,7 @@
-//go:build wasm
-
-package webmcp
+// Package frontend offers the open screen's tools to a browser agent through the browser's WebMCP
+// (document.modelContext), loading the pinned polyfill when the browser has none. The app's browser main passes it to
+// webmcp.New.
+package frontend
 
 import (
 	"syscall/js"
@@ -8,6 +9,8 @@ import (
 	"webtyp.com/agenttools"
 	"webtyp.com/await"
 	"webtyp.com/fmt"
+	"webtyp.com/router"
+	"webtyp.com/webmcp"
 )
 
 const (
@@ -18,37 +21,42 @@ const (
 	errScreensWork    = "The screens work as usual."
 )
 
-// registration is what this page registered in document.modelContext for the open screen: aborting the controller
-// withdraws every tool at once (the WebMCP way), and the Go functions behind them are released.
-type registration struct {
+// ModelContext is the browser's WebMCP (document.modelContext) as a webmcp.Offerer: it holds what this page registered
+// for the open screen. Aborting the controller withdraws every tool at once (the WebMCP way), and the Go functions
+// behind them are released.
+//
+//	agentTools, err := webmcp.New(b.Caller, config.App, &frontend.ModelContext{})
+type ModelContext struct {
 	abort js.Value
 	funcs []js.Func
 }
 
-func (r *registration) withdraw() {
+var _ webmcp.Offerer = (*ModelContext)(nil)
+
+func (r *ModelContext) withdraw() {
 	if r.abort.Truthy() {
 		r.abort.Call("abort")
 	}
 	for _, f := range r.funcs {
 		f.Release()
 	}
-	*r = registration{}
+	*r = ModelContext{}
 }
 
-// register withdraws the tools of the screen before and offers tools. It returns at once: the registration runs in
-// its own goroutine because loading the polyfill and registerTool are promises.
-func (t *Tools) register(tools []agenttools.Tool) {
-	t.registration.withdraw()
+// Offer withdraws the tools of the screen before and offers tools, each run through caller. It returns at once: the
+// registration runs in its own goroutine because loading the polyfill and registerTool are promises.
+func (m *ModelContext) Offer(tools []agenttools.Tool, caller router.Caller) {
+	m.withdraw()
 	if len(tools) == 0 {
 		return
 	}
 	ctrl := js.Global().Get("AbortController").New()
-	t.registration.abort = ctrl
+	m.abort = ctrl
 	signal := ctrl.Get("signal")
 	var calls []js.Value
 	for _, tool := range tools {
-		exec := t.executeFunc(tool)
-		t.registration.funcs = append(t.registration.funcs, exec)
+		exec := executeFunc(tool, caller)
+		m.funcs = append(m.funcs, exec)
 		calls = append(calls, toolObject(tool, exec))
 	}
 	go func() {
@@ -87,7 +95,7 @@ func toolObject(tool agenttools.Tool, exec js.Func) js.Value {
 // executeFunc is the tool's execute: it answers a promise that the tool's result resolves, so the browser's event
 // loop never waits on Go. A refusal («which one?», «no permission») resolves too, as a result marked isError: a
 // rejected promise reaches the agent as a bare OperationError and the agent would never read why.
-func (t *Tools) executeFunc(tool agenttools.Tool) js.Func {
+func executeFunc(tool agenttools.Tool, caller router.Caller) js.Func {
 	return js.FuncOf(func(_ js.Value, args []js.Value) any {
 		input := "{}"
 		if len(args) > 0 && args[0].Truthy() {
@@ -97,7 +105,7 @@ func (t *Tools) executeFunc(tool agenttools.Tool) js.Func {
 		start = js.FuncOf(func(_ js.Value, settle []js.Value) any {
 			resolve := settle[0]
 			start.Release()
-			go tool.Run(input, t.caller, func(reply string, err error) { resolve.Invoke(toolResult(reply, err)) })
+			go tool.Run(input, caller, func(reply string, err error) { resolve.Invoke(toolResult(reply, err)) })
 			return nil
 		})
 		return js.Global().Get("Promise").New(start)
@@ -122,7 +130,7 @@ func toolResult(reply string, err error) js.Value {
 	return result
 }
 
-// modelContext is document.modelContext, loading the pinned polyfill (polyfillPath) first when the browser has none.
+// modelContext is document.modelContext, loading the pinned polyfill (webmcp.PolyfillPath) first when the browser has none.
 func modelContext() (js.Value, error) {
 	doc := js.Global().Get("document")
 	if !doc.Get("modelContext").Truthy() {
@@ -160,7 +168,7 @@ func loadPolyfill() error {
 			start.Release()
 			script.Set("onload", settle[0])
 			script.Set("onerror", js.FuncOf(func(js.Value, []js.Value) any {
-				settle[1].Invoke(js.Global().Get("Error").New(polyfillPath))
+				settle[1].Invoke(js.Global().Get("Error").New(webmcp.PolyfillPath))
 				return nil
 			}))
 			return nil
@@ -172,20 +180,20 @@ func loadPolyfill() error {
 	return err
 }
 
-// trustedPolyfillURL is polyfillPath as a TrustedScriptURL where the browser has Trusted Types, else plain text.
+// trustedPolyfillURL is webmcp.PolyfillPath as a TrustedScriptURL where the browser has Trusted Types, else plain text.
 func trustedPolyfillURL() any {
 	tt := js.Global().Get("trustedTypes")
 	if !tt.Truthy() || !tt.Get("createPolicy").Truthy() {
-		return polyfillPath
+		return webmcp.PolyfillPath
 	}
 	opts := js.Global().Get("Object").New()
 	opts.Set("createScriptURL", js.FuncOf(func(_ js.Value, args []js.Value) any {
-		if len(args) == 0 || args[0].String() != polyfillPath {
-			panic(js.Global().Get("TypeError").New(polyfillPath))
+		if len(args) == 0 || args[0].String() != webmcp.PolyfillPath {
+			panic(js.Global().Get("TypeError").New(webmcp.PolyfillPath))
 		}
-		return polyfillPath
+		return webmcp.PolyfillPath
 	}))
-	return tt.Call("createPolicy", trustedPolicyName, opts).Call("createScriptURL", polyfillPath)
+	return tt.Call("createPolicy", trustedPolicyName, opts).Call("createScriptURL", webmcp.PolyfillPath)
 }
 
 func warn(err error) {

@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"webtyp.com/agenttools"
 	"webtyp.com/appkit"
 	"webtyp.com/json"
 	"webtyp.com/model"
@@ -71,6 +72,16 @@ func (c *fakeCaller) Call(op router.Operation, args model.Encodable, into model.
 }
 func (c *fakeCaller) Dispatch(router.Operation, model.Encodable) {}
 
+// offered is the browser agent's side at the edge: it keeps what the last Offer gave it.
+type offered struct{ names []string }
+
+func (o *offered) Offer(tools []agenttools.Tool, _ router.Caller) {
+	o.names = nil
+	for _, tool := range tools {
+		o.names = append(o.names, tool.Name)
+	}
+}
+
 func names(t *webmcp.Tools) string {
 	var out []string
 	for _, tool := range t.Available() {
@@ -80,7 +91,8 @@ func names(t *webmcp.Tools) string {
 }
 
 func TestScreenShown_OffersOnlyTheToolsOfTheOpenScreen(t *testing.T) {
-	tools, err := webmcp.New(&fakeCaller{}, app())
+	agent := &offered{}
+	tools, err := webmcp.New(&fakeCaller{}, app(), agent)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -92,9 +104,12 @@ func TestScreenShown_OffersOnlyTheToolsOfTheOpenScreen(t *testing.T) {
 	if got := names(tools); got != want {
 		t.Fatalf("on the specialty screen want %s, got %s", want, got)
 	}
+	if got := strings.Join(agent.names, ","); got != want {
+		t.Fatalf("the browser agent is offered %s, want %s", got, want)
+	}
 	tools.ScreenShown(screenOf(&service))
-	if got := names(tools); got != "" {
-		t.Fatalf("a screen whose entity is not opened offers nothing, got %s", got)
+	if got := names(tools); got != "" || len(agent.names) != 0 {
+		t.Fatalf("a screen whose entity is not opened offers nothing, got %s (agent %v)", got, agent.names)
 	}
 	tools.ScreenShown(view.Screen{ID: "devtools.api"})
 	if got := names(tools); got != "" {
@@ -104,7 +119,7 @@ func TestScreenShown_OffersOnlyTheToolsOfTheOpenScreen(t *testing.T) {
 
 func TestRun_RunsOnlyToolsOfTheOpenScreen(t *testing.T) {
 	caller := &fakeCaller{replies: `[{"id":"s1","name":"Pediatría"}]`}
-	tools, err := webmcp.New(caller, app())
+	tools, err := webmcp.New(caller, app(), &offered{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,12 +137,15 @@ func TestRun_RunsOnlyToolsOfTheOpenScreen(t *testing.T) {
 }
 
 func TestNew_RefusesWhatCannotWork(t *testing.T) {
-	if _, err := webmcp.New(nil, app()); err == nil {
+	if _, err := webmcp.New(nil, app(), &offered{}); err == nil {
 		t.Error("no caller must be refused")
+	}
+	if _, err := webmcp.New(&fakeCaller{}, app(), nil); err == nil {
+		t.Error("nowhere to offer the tools must be refused")
 	}
 	broken := app()
 	broken.Modules = nil
-	if _, err := webmcp.New(&fakeCaller{}, broken); err == nil {
+	if _, err := webmcp.New(&fakeCaller{}, broken, &offered{}); err == nil {
 		t.Error("an opened entity no module holds must be refused")
 	}
 }
