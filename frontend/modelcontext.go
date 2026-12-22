@@ -4,7 +4,7 @@
 package frontend
 
 import (
-	"syscall/js"
+	"webtyp.com/js"
 
 	"webtyp.com/agenttools"
 	"webtyp.com/await"
