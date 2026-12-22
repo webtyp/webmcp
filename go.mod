@@ -3,7 +3,7 @@ module webtyp.com/webmcp
 go 1.27.4
 
 require (
-	webtyp.com/agenttools v0.0.41
+	webtyp.com/agenttools v0.0.43
 	webtyp.com/appkit v0.2.137
 	webtyp.com/await v0.1.3
 	webtyp.com/context v0.0.25
@@ -12,16 +12,16 @@ require (
 	webtyp.com/json v0.5.40
 	webtyp.com/llm v0.2.7
 	webtyp.com/model v0.2.37
-	webtyp.com/router v0.5.28
-	webtyp.com/view v0.6.136
+	webtyp.com/router v0.5.29
+	webtyp.com/view v0.6.138
 )
 
 require (
 	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/country v0.0.6 // indirect
-	webtyp.com/crud v0.0.55 // indirect
+	webtyp.com/crud v0.0.57 // indirect
 	webtyp.com/ddl v0.0.68 // indirect
-	webtyp.com/definitioncheck v0.0.18 // indirect
+	webtyp.com/definitioncheck v0.0.19 // indirect
 	webtyp.com/document v0.0.6 // indirect
 	webtyp.com/dom v0.13.47 // indirect
 	webtyp.com/escape v0.1.0 // indirect
@@ -30,8 +30,8 @@ require (
 	webtyp.com/filetype v0.1.5 // indirect
 	webtyp.com/lang v0.1.25 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/securityevent v0.0.12 // indirect
+	webtyp.com/securityevent v0.0.13 // indirect
 	webtyp.com/storage v0.2.16 // indirect
-	webtyp.com/time v0.6.8 // indirect
-	webtyp.com/unixid v0.3.7 // indirect
+	webtyp.com/time v0.6.9 // indirect
+	webtyp.com/unixid v0.3.8 // indirect
 )
