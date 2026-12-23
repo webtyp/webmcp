@@ -1,7 +1,7 @@
 webtyp.com/agenttools v0.0.45 h1:2a44ewWxleoR1+1mwNOyXte+bDMygEOTk9tP+Xplr0Y=
 webtyp.com/agenttools v0.0.45/go.mod h1:Bjxs8Uf4SmbPnL7f+yktIQLF8Yve+1vBC2ZFqp2Gjsg=
-webtyp.com/appkit v0.2.137 h1:eexww/vlUHbMHUCEpxkWnjl5G10znDE+/IXRxGTFZvg=
-webtyp.com/appkit v0.2.137/go.mod h1:qRrMw3MxbnMdskRyx11vpd+SaMjlQTtKEFBV+Y0G534=
+webtyp.com/appkit v0.2.139 h1:+PppaZusjaLR9z+wJOyFE463Flb0kdkkOr14IV60lTw=
+webtyp.com/appkit v0.2.139/go.mod h1:gtuT4F3QgNaVzbkyeGt9GVVhTmQCD8dtCPX1Hf3/LGY=
 webtyp.com/await v0.1.3 h1:IPzgEL02rziKHHvjAeGri3twdnHOkMg4I8sPkim2508=
 webtyp.com/await v0.1.3/go.mod h1:eFV5qdRqbfMtVfYGV8Ks1FXLsSIYzbAUpVxpgV8uE+s=
 webtyp.com/calendar v0.1.1 h1:/omb6BqN2P4eMh2MPPFHUE/28J7TDNi4eug8gm0qLYI=
@@ -52,5 +52,5 @@ webtyp.com/time v0.6.9 h1:ILzOXxJeMNbGtk78HA38JqDNDmsRZwavggarjlRTPdQ=
 webtyp.com/time v0.6.9/go.mod h1:fS+K85jx/QqIT3hoUWwjMRAa+qifZQXgiy60hN0MguU=
 webtyp.com/unixid v0.3.8 h1:2cB3cH26ZqCGwzixnvDPf5fjQWMufvJojQfepuNWFew=
 webtyp.com/unixid v0.3.8/go.mod h1:4oSIHu0SGuZR19GZ9HXY8W9z4wbk3ZrKxtdhVaDFdik=
-webtyp.com/view v0.6.138 h1:Wb/7P2X555oKzQXSfeEflZ3iPs/KQkUw7jQGjFf0VAk=
-webtyp.com/view v0.6.138/go.mod h1:GYO4/EkF5IldD6EkH9HE9rg7ee4et0CAKOgv95PuJSA=
+webtyp.com/view v0.6.139 h1:9DX02mwvPCa06Zq6MwD3cxLIhEi/5lgY7a0wLMNpxcM=
+webtyp.com/view v0.6.139/go.mod h1:GYO4/EkF5IldD6EkH9HE9rg7ee4et0CAKOgv95PuJSA=
