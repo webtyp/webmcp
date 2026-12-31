@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	webtyp.com/agenttools v0.0.51
-	webtyp.com/appkit v0.3.8
+	webtyp.com/appkit v0.3.9
 	webtyp.com/await v0.1.5
 	webtyp.com/context v0.0.25
 	webtyp.com/fmt v1.0.6
